@@ -44,10 +44,17 @@ exports.getHomeDetails = (req, res, next) => {
 const homeId = req.params.homeId;
 console.log("At home details page",homeId);
 Home.findById(homeId,home =>{
-  console.log("Home details found",home);
+  if(!home){
+    console.log("Home not found");
+    res.redirect("/homes");
+  }
+  else{
+      console.log("Home details found",home);
    res.render("store/home-detail", {
+      home: home,
       pageTitle: "Home Detail",
       currentPage: "/Home",
     });
+  }
 })
 };

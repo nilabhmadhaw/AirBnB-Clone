@@ -4,7 +4,7 @@
 
     <%- include('../partials/nav') %>
 
-    <main class="mx-0 w-full min-w-0 max-w-7xl px-4 py-10 lg:px-8 lg:py-14">
+    <main class="mx-0 w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
 
         <!-- Page Heading -->
         <div class="mb-8">
@@ -23,14 +23,14 @@
 
 
         <!-- Homes -->
-        <ul class="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 
             <% registerdHomes.forEach(home => { %>
 
-                <li class="group min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <li class="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
 
                     <!-- Home Image -->
-                    <div class="h-47 w-full overflow-hidden">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
 
                         <img
                             src="<%= home.image %>"
@@ -42,16 +42,16 @@
 
 
                     <!-- Home Details -->
-                    <div class="px-5 py-3">
+                    <div class="flex flex-1 flex-col p-5">
 
                         <!-- House Name -->
-                        <h2 class="text-xl font-semibold text-slate-900 group-hover:text-rose-600">
+                        <h2 class="break-words text-xl font-semibold text-slate-900 group-hover:text-rose-600">
                             <%= home.houseName %>
                         </h2>
 
 
                         <!-- Location -->
-                        <p class="mt-1 text-sm text-slate-500">
+                        <p class="mt-1 break-words text-sm text-slate-500">
                             📍 <%= home.location %>
                         </p>
 
@@ -66,7 +66,7 @@
 
 
                         <!-- Guests and Bedrooms -->
-                        <div class="mt-2 flex gap-4 text-sm text-slate-600">
+                        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
 
                             <span>
                                 &#11088; <%= home.ratings %> 
@@ -80,11 +80,11 @@
 
 
                         <!-- Description -->
-                        <p class="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
+                        <p class="mt-4 line-clamp-2 text-sm leading-6 text-slate-600">
                             <%= home.description %>
                         </p>
 
-                        <div class="mt-4 flex justify-end">
+                        <div class="mt-auto flex justify-end pt-5">
                             <button
                                 type="button"
                                 class="rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 active:scale-[0.98]"

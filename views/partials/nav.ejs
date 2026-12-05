@@ -1,17 +1,17 @@
 
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
-    <div class="flex w-full items-center justify-start gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <div class="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
 
-        <a href="/" class="flex items-center gap-1 text-2xl font-extrabold tracking-tight text-rose-600 transition hover:text-rose-700">
+        <a href="/" class="flex shrink-0 items-center gap-1 text-2xl font-extrabold tracking-tight text-rose-600 transition hover:text-rose-700">
             <img src="/images/airbnb-image.png" alt="" class="h-8 w-8 shrink-0 object-contain">
             airbnb
         </a>
 
-        <nav class="flex items-center gap-3" aria-label="Main navigation">
+        <nav class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:w-auto lg:flex-wrap lg:gap-3" aria-label="Main navigation">
 
-            <% const active = "inline-flex items-center justify-center rounded-lg border border-rose-600 bg-rose-600 px-4 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition hover:border-rose-700 hover:bg-rose-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"; %>
+            <% const active = "inline-flex w-full items-center justify-center rounded-lg border border-rose-600 bg-rose-600 px-2 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:border-rose-700 hover:bg-rose-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 sm:px-3 sm:py-2.5 sm:text-sm lg:w-auto lg:px-4"; %>
 
-            <% const inactive = "inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold tracking-wide text-slate-700 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"; %>
+            <% const inactive = "inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold tracking-wide text-slate-700 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 sm:px-3 sm:py-2.5 sm:text-sm lg:w-auto lg:px-4"; %>
 
             <a href="/homes" class="<%= currentPath === '/homes' ? active : inactive %>">
                 Home-List
