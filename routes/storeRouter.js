@@ -1,14 +1,14 @@
 const express = require("express");
 const storeRouter = express.Router();
 
-const homesController = require("../controllers/storeController");
+const storeController = require("../controllers/storeController");
 
-storeRouter.get('/',homesController.getIndex);
-storeRouter.get('/mybookings',homesController.getmybookings);
-storeRouter.get('/homes',homesController.getHomes);
-storeRouter.get('/favourites',homesController.getfavouriteList);
+storeRouter.get('/',storeController.getIndex);
+storeRouter.get('/mybookings',storeController.getmybookings);
+storeRouter.get('/homes',storeController.getHomes);
+storeRouter.get('/favourites',storeController.getfavouriteList);
 
-storeRouter.get('/homes/:homeId',homesController.getHomeDetails);
-
+storeRouter.get('/homes/:homeId',storeController.getHomeDetails);
+storeRouter.post('/favourites',storeController.postAddToFavourite);
 
 module.exports = storeRouter;

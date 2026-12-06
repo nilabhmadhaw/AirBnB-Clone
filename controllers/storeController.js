@@ -1,4 +1,5 @@
 
+const Favourite = require("../models/favourite");
 const Home = require("../models/home");
 
 
@@ -39,6 +40,17 @@ exports.getfavouriteList = (req, res, next) => {
         });
     });
 };
+
+exports.postAddToFavourite = (req, res, next) =>{
+  console.log("came to add to favourite",req.body);
+  Favourite.addToFavourite(req.body.id, error=>{
+    if(error){
+      console.log("Error while marking")
+    }
+    res.redirect("/favourites");
+  })
+  
+}
 
 exports.getHomeDetails = (req, res, next) => {
 const homeId = req.params.homeId;
