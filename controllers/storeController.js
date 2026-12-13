@@ -32,17 +32,21 @@ exports.getmybookings = (req, res, next) => {
 
 
 exports.getfavouriteList = (req, res, next) => {
-    Home.fetchAll((registerdHomes) => {
+  Favourite.getFavourites(favourites =>{
+        Home.fetchAll((registerdHomes) => {
+          const favouriteHomes = registerdHomes.filter(home =>
+            favourites.includes(home.id)
+          );
         res.render("store/favourite-list", {
-            registeredHomes: registerdHomes,
+            favouriteHomes: favouriteHomes,
             pageTitle: "My Favourites",
             currentPath: "/favourites",
         });
     });
+  })
 };
 
 exports.postAddToFavourite = (req, res, next) =>{
-  console.log("came to add to favourite",req.body);
   Favourite.addToFavourite(req.body.id, error=>{
     if(error){
       console.log("Error while marking")

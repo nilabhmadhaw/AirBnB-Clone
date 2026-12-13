@@ -1,0 +1,190 @@
+<%- include('../partials/head') %>
+
+<body class="min-h-screen bg-gray-100 text-gray-900">
+
+    <%- include('../partials/nav') %>
+
+    <main class="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 lg:py-7">
+
+        <div class="w-full rounded-2xl border border-gray-200 bg-white p-5 shadow-lg sm:p-7">
+
+            <header class="text-center">
+
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                    <%= editing ? "Edit" : "Register"%> your Home on AirBnB
+                </h1>
+
+                <p class="mt-2 text-sm leading-5 text-gray-600">
+                    Enter the details of your home to get started with hosting.
+                </p>
+
+            </header>
+
+          <form action="/host/<%= editing ?"edit-Home" : "add-home"%>" method="POST" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+    <!-- House Name -->
+    <div>
+        <label
+            for="houseName"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            House name
+        </label>
+
+        <input
+            id="houseName"
+            type="text"
+            name="houseName"
+            value="<%= editing ? home.houseName : '' %>"
+            placeholder="Enter your house name"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Location -->
+    <div>
+        <label
+            for="location"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Location
+        </label>
+
+        <input
+            id="location"
+            type="text"
+            name="location"
+            value = "<%= editing ? home.location : '' %>"
+            placeholder="e.g. Goa, India"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Price -->
+    <div>
+        <label
+            for="price"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Price per night
+        </label>
+
+        <input
+            id="price"
+            type="number"
+            name="price"
+            value = "<%= editing ? home.price : '' %>"
+            placeholder="e.g. 2500"
+            min="0"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Image -->
+    <div>
+        <label
+            for="image"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Image URL
+        </label>
+
+        <input
+            id="image"
+            type="text"
+            name="image"
+            value = "<%= editing ? home.image : '' %>"
+            placeholder="e.g. /images/house.jpg"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Number of Guests -->
+    <div>
+        <label
+            for="ratings"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Ratings &#11088;
+        </label>
+
+        <input
+            id="ratings"
+            type="number"
+            name="ratings"
+            value = "<%= editing ? home.ratings : '' %>"
+            placeholder="e.g. 4"
+            min="0"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Bedrooms -->
+    <div>
+        <label
+            for="bedrooms"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Bedrooms
+        </label>
+
+        <input
+            id="bedrooms"
+            type="number"
+            name="bedrooms"
+            value = "<%= editing ? home.bedrooms : '' %>"
+            placeholder="e.g. 2"
+            min="1"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        />
+    </div>
+
+
+    <!-- Description -->
+    <div class="sm:col-span-2">
+        <label
+            for="description"
+            class="mb-1.5 block text-sm font-semibold text-gray-700"
+        >
+            Description
+        </label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="3"
+            value = "<%= editing ? home.description : '' %>"
+            placeholder="Describe your home..."
+            class="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            required
+        ></textarea>
+    </div>
+
+
+    <!-- Submit -->
+    <input
+        type="submit"
+        value="<%= editing ?"Update Home" : "Add Home"%>"
+        class="w-fit cursor-pointer justify-self-center rounded-lg bg-rose-600 px-6 py-2 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-rose-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 sm:col-span-2"
+    />
+
+</form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
