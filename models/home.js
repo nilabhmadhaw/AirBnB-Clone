@@ -6,7 +6,8 @@ const homeDataPath = path.join(rootDir,'data','homes.json');
 
 
 module.exports = class Home {
-    constructor(houseName,location,price,image,ratings,bedrooms,description){
+    constructor(id,houseName,location,price,image,ratings,bedrooms,description){
+        this.id = id;
         this.houseName = houseName;
         this.location = location;
         this.price = price;
@@ -17,10 +18,16 @@ module.exports = class Home {
     }
 
     save(){
-        this.id = Math.random().toString();
+      
         Home.fetchAll(registerdHomes => {
-        registerdHomes.push(this);
-        
+            if(this.id){
+                registerdHomes = registerdHomes.map(home=>
+                home.id === this.id ? this : home);
+            }
+            else{
+                this.id = Math.random().toString();
+                 registerdHomes.push(this);
+            }
         fs.writeFile(homeDataPath, JSON.stringify(registerdHomes),error=>{
             console.log("File Writing Concluded", error);
         });

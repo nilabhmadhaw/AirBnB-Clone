@@ -23,7 +23,9 @@
           <form action="/host/<%= editing ?"edit-Home" : "add-home"%>" method="POST" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
     <!-- House Name -->
+     
     <div>
+         <input type="hidden" name="id" value="<%= editing ? home.id : ''%>"/>
         <label
             for="houseName"
             class="mb-1.5 block text-sm font-semibold text-gray-700"
@@ -160,15 +162,14 @@
             Description
         </label>
 
-        <textarea
+       <textarea
             id="description"
             name="description"
             rows="3"
-            value = "<%= editing ? home.description : '' %>"
             placeholder="Describe your home..."
-            class="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-200"
+            class="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5"
             required
-        ></textarea>
+><%= editing ? home.description : '' %></textarea>
     </div>
 
 

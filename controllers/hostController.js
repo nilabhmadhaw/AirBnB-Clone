@@ -23,7 +23,7 @@ exports.getEditHome = (req, res, next) => {
     pageTitle: "Edit your Home",
     currentPage: "host-homes",
     editing: editing,
-    home: home,
+      home: home,
   });
   });
 };
@@ -59,4 +59,22 @@ exports.postAddHome = (req, res, next) => {
     currentPage: "homeAdded",
   });
 };
+
+
+exports.postEditHome = (req, res, next) => {
+  const home = new Home(
+    req.body.id,
+    req.body.houseName,
+    req.body.location,
+    req.body.price,
+    req.body.image,
+    req.body.ratings,
+    req.body.bedrooms,
+    req.body.description
+  );
+  home.save();
+
+  res.redirect ("/host/host-home-list");
+};
+
 
