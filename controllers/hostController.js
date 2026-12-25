@@ -88,3 +88,15 @@ exports.postEditHome = (req, res, next) => {
     res.redirect("/host/host-home-list");
   });
 };
+
+exports.postDeleteHome = (req, res, next) => {
+ const homeId = req.params.homeId;
+ console.log("Came to Delete",homeId);
+ Home.deleteById(homeId, error =>{
+  if(error){
+    console.error("Error while deleting home:", error);
+    return res.status(500).send("Unable to delete home");
+  }
+  res.redirect("/host/host-home-list");
+ })
+};

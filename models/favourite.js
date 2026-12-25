@@ -10,7 +10,8 @@ module.exports = class Favourite {
     static addToFavourite(homeID,callback){
         Favourite.getFavourites(favourites => {
         if(favourites.includes(homeID)){
-            console.log("Home is already marked favourite")
+            console.log("Home is already marked favourite");
+            return callback(null);
         }
         else{
             favourites.push(homeID);
