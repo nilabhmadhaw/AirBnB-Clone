@@ -77,13 +77,23 @@
                             <%= home.description %>
                         </p>
 
-                        <div class="mt-auto flex justify-end pt-5">
+                        <div class="mt-auto flex justify-end gap-4 pt-5">
                             <button
                                 type="button"
-                                class="rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 active:scale-[0.98]"
+                                class="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.98]"
                             >
                                 Book
                             </button>
+
+                            <form action="/favourites/delete/<%= home.id %>" method="POST">
+                                 <button
+                                type="submit"
+                                class="rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 active:scale-[0.98]"
+                            >
+                                Remove from favourite
+                            </button>
+                            </form>
+                            
                         </div>
                     </div>
 
