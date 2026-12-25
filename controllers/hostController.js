@@ -19,7 +19,7 @@ exports.getEditHome = (req, res, next) => {
       return res.redirect("/host/host-home-list");
     }
     console.log(homeId, editing, home);
-    res.render("host/edit-Home", {
+    res.render("host/edit-home", {
     pageTitle: "Edit your Home",
     currentPage: "host-homes",
     editing: editing,
