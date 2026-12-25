@@ -2,7 +2,7 @@
 const Home = require("../models/home");
 
 exports.getAddHome = (req, res, next) => {
-  res.render("host/edit-Home", {
+  res.render("host/edit-home", {
     pageTitle: "Add Home to Airbnb",
     currentPage: "addHome",
     editing: false,
@@ -53,15 +53,16 @@ exports.postAddHome = (req, res, next) => {
     req.body.description
   );
 
-  home.save((error)=>{
-    if(error){
-      console.log("Error Saving home: ", error);
+  home.save((error) => {
+    if (error) {
+      console.error("Error Saving Home:", error);
       return res.status(500).send("Unable to save home");
     }
-  });
-  res.render("host/homeAdded", {
-    pageTitle: "Home Added Successfully",
-    currentPage: "homeAdded",
+
+    res.render("host/homeAdded", {
+      pageTitle: "Home Added Successfully",
+      currentPage: "homeAdded",
+    });
   });
 };
 
@@ -77,9 +78,13 @@ exports.postEditHome = (req, res, next) => {
     req.body.bedrooms,
     req.body.description
   );
-  home.save();
 
-  res.redirect ("/host/host-home-list");
+  home.save((error) => {
+    if (error) {
+      console.error("Error Updating Home:", error);
+      return res.status(500).send("Unable to update home");
+    }
+
+    res.redirect("/host/host-home-list");
+  });
 };
-
-
