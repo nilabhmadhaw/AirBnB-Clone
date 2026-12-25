@@ -43,6 +43,7 @@ exports.getHostHomes = (req, res, next) => {
 
 exports.postAddHome = (req, res, next) => {
   const home = new Home(
+    null,
     req.body.houseName,
     req.body.location,
     req.body.price,
@@ -52,8 +53,12 @@ exports.postAddHome = (req, res, next) => {
     req.body.description
   );
 
-  home.save();
-
+  home.save((error)=>{
+    if(error){
+      console.log("Error Saving home: ", error);
+      return res.status(500).send("Unable to save home");
+    }
+  });
   res.render("host/homeAdded", {
     pageTitle: "Home Added Successfully",
     currentPage: "homeAdded",
